@@ -1,0 +1,102 @@
+{% extends "main/base.html" %}
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container container--narrow">
+
+    <div class="head">
+      <h2>Контакты</h2>
+    </div>
+
+    <div class="contacts-grid">
+      <!-- Левая карточка -->
+      <div class="contacts-card">
+        <h3 class="contacts-card__title">Офис продаж</h3>
+
+        <div class="contacts-block">
+          <div class="contacts-block__title">Адрес</div>
+          <div class="muted">
+            г. Санкт-Петербург, 3-й Рыбацкий проезд, 5Е<br>
+            (ориентир: вывеска "КУХНИ НА ЗАКАЗ")
+          </div>
+        </div>
+
+        <div class="contacts-block">
+          <div class="contacts-block__title">График работы</div>
+          <div class="muted">
+            ПН - ПТ: 10:00 – 21:00<br>
+            СБ, ВС: Выходной
+          </div>
+        </div>
+
+        <div class="contacts-actions">
+          <button class="btn btn--sm" type="button" data-modal-open="callback">Оставить заявку</button>
+          <a class="btn btn--ghost btn--sm" href="tel:+79999999999">+7 (999) 999-99-99</a>
+        </div>
+      </div>
+
+      <!-- Правая карточка -->
+      <div class="contacts-card">
+        <h3 class="contacts-card__title">Группа продаж</h3>
+
+        <div class="contacts-list">
+          <div class="contacts-row">
+            <div class="contacts-row__label">Телефон:</div>
+            <a class="link" href="tel:+79999999999">+7 (999) 999-99-99</a>
+          </div>
+          <div class="contacts-row">
+            <div class="contacts-row__label">Дополнительный:</div>
+            <a class="link" href="tel:+79888888888">+7 (988) 888-88-88</a>
+          </div>
+          <div class="contacts-row">
+            <div class="contacts-row__label">Email:</div>
+            <a class="link" href="mailto:kitchen-lab@mail.ru">kitchen-lab@mail.ru</a>
+          </div>
+        </div>
+
+        <div class="contacts-block" style="margin-top:12px;">
+          <div class="contacts-block__title">Мессенджеры:</div>
+
+          <div class="messengers">
+            <a class="msg" href="#" title="WhatsApp">
+              <span class="msg__icon">W</span>
+              <span class="msg__text">WhatsApp: +7 (999) 999-99-99</span>
+            </a>
+            <a class="msg" href="#" title="Telegram">
+              <span class="msg__icon">T</span>
+              <span class="msg__text">Telegram: +7 (999) 999-99-99</span>
+            </a>
+            <a class="msg" href="#" title="Max">
+              <span class="msg__icon">M</span>
+              <span class="msg__text">Max: НЕТ☠️</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts-card" style="margin-top:14px;">
+      <h3 class="contacts-card__title">Как добраться</h3>
+      <div class="muted contacts-text">
+        Доезжаете до метро «Рыбатское», выходите из метро на улицу и идёте по 3-ему Рыбацому пр-ду до упора, поворачиваете налево.
+        Далее проходите через проходную и идете прямо до вывески "КУХНИ НА ЗАКАЗ".
+      </div>
+    </div>
+
+    <div class="contacts-card" style="margin-top:14px;">
+      <h3 class="contacts-card__title">Мы на карте</h3>
+
+      <div class="map-box">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?um=constructor%3A78643ae7ee38a4b9f287f8036443093bb8be54d0666b273603501754e13fdd26&source=constructor"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen="true">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

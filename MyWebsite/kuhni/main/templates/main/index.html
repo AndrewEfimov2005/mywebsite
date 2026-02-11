@@ -1,0 +1,246 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<main>
+
+  <!-- слайдер -->
+  <section class="hero">
+    <div class="container hero__wrap">
+
+      <div class="slider" data-slider>
+        <div class="slider__track" data-slider-track>
+          <article class="slide">
+            <div class="slide__content">
+              <div class="pill">Акция</div>
+              <h2>Бесплатно замерим кухню в день заявки</h2>
+              <p class="muted">Наш специалист готов приехать к вам уже сегодня</p>
+              <div class="row">
+                <button class="btn" type="button" data-modal-open="callback">Перезвоните мне</button>
+                <button class="btn btn--ghost" type="button" data-scroll="#catalog">Примеры</button>
+              </div>
+            </div>
+            <div class="slide__img">
+              <img src="{% static 'main/img/slider1.png' %}" alt="">
+            </div>
+          </article>
+
+          <article class="slide">
+            <div class="slide__content">
+              <div class="pill">Подарок</div>
+              <h1>Посудомойка в каждую кухню</h1>
+              <p class="muted">Предложение действует до 31 декабря</p>
+              <div class="row">
+                <button class="btn" type="button" data-modal-open="callback">Хочу посудомойку</button>
+              </div>
+            </div>
+            <div class="slide__img">
+              <img src="{% static 'main/img/slider2.png' %}" alt="">
+            </div>
+          </article>
+
+          <article class="slide">
+            <div class="slide__content">
+              <div class="pill">Проект</div>
+              <h2>3D макет вашей идеальной кухни</h2>
+              <p class="muted">Мы уже знаем, как выглядит кухня вашей мечты</p>
+              <div class="row">
+                <button class="btn" type="button" data-modal-open="callback">Оставить заявку</button>
+                <button class="btn btn--ghost" type="button" data-scroll="#catalog">Смотреть проекты</button>
+              </div>
+            </div>
+            <div class="slide__img">
+              <img src="{% static 'main/img/slider3.png' %}" alt="">
+            </div>
+          </article>
+        </div>
+
+        <div class="slider__controls">
+          <button class="iconbtn" type="button" data-slider-prev aria-label="Назад">‹</button>
+          <div class="dots" data-slider-dots></div>
+          <button class="iconbtn" type="button" data-slider-next aria-label="Вперёд">›</button>
+        </div>
+      </div>
+
+  <!-- Акции -->
+  <section class="section" id="promo">
+    <div class="container">
+      <div class="head">
+        <h2>Акции</h2>
+      </div>
+
+      <div class="cards3">
+        <article class="deal">
+          <div class="deal__img">
+            <img src="{% static 'main/img/promo1.png' %}" alt="">
+          </div>
+          <div class="deal__body">
+            <div class="deal__title">Рассрочка</div>
+            <div class="muted">Действует на все заказы</div>
+            <button class="btn btn--sm" type="button" data-modal-open="callback">Уточнить</button>
+          </div>
+        </article>
+
+        <article class="deal">
+          <div class="deal__img">
+            <img src="{% static 'main/img/promo2.png' %}" alt="">
+          </div>
+          <div class="deal__body">
+            <div class="deal__title">Скидка на проект</div>
+            <div class="muted">5% - каждый 3 четверг месяца</div>
+            <button class="btn btn--sm" type="button" data-modal-open="callback">Оставить заявку</button>
+          </div>
+        </article>
+
+        <article class="deal">
+          <div class="deal__img">
+            <img src="{% static 'main/img/promo3.png' %}" alt="">
+          </div>
+          <div class="deal__body">
+            <div class="deal__title">Подарок при заказе</div>
+            <div class="muted">Индукционная плита при заказе от 150 тысяч</div>
+            <button class="btn btn--sm" type="button" data-modal-open="callback">Получить</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Реализованные проекты + вкладки -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="head">
+        <h2>Наши реализованные проекты</h2>
+      </div>
+
+      <!-- Вкладки: динамически из категорий -->
+      <div class="tabs" data-tabs>
+        <button class="tab is-active" type="button" data-tab="__all__">Все</button>
+
+        {% for c in categories %}
+          <button class="tab" type="button" data-tab="{{ c.name|escape }}">
+            {{ c.name }}
+          </button>
+        {% endfor %}
+      </div>
+
+
+
+      <div class="grid" id="projectsGrid">
+        {% for k in kitchens %}
+          {% with first_img=k.images.all.0 %}
+          <article class="pcard"
+                   data-kitchen-card
+                   data-kitchen-cat="{% if k.categories.all %}{{ k.categories.all.0.name|escape }}{% endif %}"
+                   data-kitchen-cats="{% for c in k.categories.all %}{{ c.name|escape }}{% if not forloop.last %}|{% endif %}{% endfor %}">
+
+
+            {% if first_img %}
+              <div class="pcard__img" style="background:url('{{ first_img.image.url }}') center/cover no-repeat;"></div>
+            {% else %}
+              <div class="pcard__img ph"></div>
+            {% endif %}
+
+            <div class="pcard__body">
+              <div class="pcard__title">{{ k.title }}</div>
+              <div class="muted" style="font-weight:900;">{{ k.price }}</div>
+
+              <div class="pcard__meta muted">
+                {% for c in k.categories.all %}
+                  {{ c.name }}{% if not forloop.last %} • {% endif %}
+                {% endfor %}
+              </div>
+
+              <button class="btn btn--ghost btn--wide"
+                      type="button"
+                      data-modal-open="kitchen"
+                      data-k-title="{{ k.title|escape }}"
+                      data-k-price="{{ k.price|escape }}"
+                      data-k-desc="{{ k.description|default_if_none:''|escape }}"
+                      data-k-cats="{% for c in k.categories.all %}{{ c.name|escape }}{% if not forloop.last %}, {% endif %}{% endfor %}"
+                      data-k-images="{% for im in k.images.all %}{{ im.image.url }}{% if not forloop.last %},{% endif %}{% endfor %}">
+                Подробнее
+              </button>
+            </div>
+          </article>
+          {% endwith %}
+        {% endfor %}
+      </div>
+
+
+      <div class="projects__more">
+        <a class="btn btn--sm footer__login" href="{% url 'catalog' %}">Смотреть все</a>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+  <!-- Преимущества -->
+  <section class="section section--alt" id="why">
+    <div class="container">
+      <div class="head">
+        <h2>Почему выбирают нас</h2>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric__num">20+</div><div class="muted">лет опыта</div></div>
+        <div class="metric"><div class="metric__num">900+</div><div class="muted">цветов</div></div>
+        <div class="metric"><div class="metric__num">24</div><div class="muted">месяца гарантии</div></div>
+        <div class="metric"><div class="metric__num">1</div><div class="muted">день сборка*</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что входит в стоимость -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>Что входит в стоимость</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="step__icon">✓</div><div><b>Дизайн-проект</b><div class="muted">Проектирование под ваши размеры</div></div></div>
+        <div class="step"><div class="step__icon">✓</div><div><b>Замер</b><div class="muted">Снятие размеров помещения</div></div></div>
+        <div class="step"><div class="step__icon">✓</div><div><b>Изготовление</b><div class="muted">Подготовка и сборка на производстве</div></div></div>
+        <div class="step"><div class="step__icon">✓</div><div><b>Доставка и монтаж</b><div class="muted">Установка в согласованное время</div></div></div>
+        <div class="step"><div class="step__icon">✓</div><div><b>Чистота</b><div class="muted">Уборка после монтажа</div></div></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CTA -->
+    <section class="section">
+      <div class="cta">
+        <div class="cta__left">
+          <svg class="cta__wavetext" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-label="Давайте обсудим вашу идею!">
+            <defs>
+              <path id="wavePath" d="M0,70 C150,20 300,120 450,70 C600,20 750,120 900,70 C1050,20 1150,90 1200,70" />
+            </defs>
+
+            <text class="cta__wavetext-text">
+              <textPath href="#wavePath"
+                        startOffset="0%"
+                        lengthAdjust="spacingAndGlyphs"
+                        textLength="1200">
+                Давайте обсудим вашу идею!
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <button class="btn btn--cta" type="button" data-modal-open="callback">Оставить заявку</button>
+      </div>
+
+    </section>
+
+
+
+</main>
+{% endblock %}

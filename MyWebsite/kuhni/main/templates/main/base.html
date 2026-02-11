@@ -1,0 +1,178 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Кухни на заказ{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'main/styles.css' %}">
+  <script defer src="{% static 'main/main.js' %}"></script>
+</head>
+<body>
+
+
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="{% url 'index' %}">
+        <img src="{% static 'main/img/logo.svg' %}" alt="Логотип" class="logo__img">
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" data-burger>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" data-nav>
+        <a href="{% url 'index' %}">Главная</a>
+        <a href="{% url 'catalog' %}">Каталог</a>
+        <a href="{% url 'about' %}">Контакты</a>
+
+
+        <div class="nav__cta">
+            <button class="btn btn--sm" type="button" data-modal-open="callback">
+              Оставить заявку
+          </button>
+
+          <a class="btn btn--ghost btn--sm" href="tel:+79999999999">
+            +7 (999) 999-99-99
+          </a>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <!-- Подвал -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__title">Контакты</div>
+        <div class="muted">Тел: +7 (999) 999-99-99</div>
+        <div class="muted">Email: kitchen-lab@mail.ru</div>
+      </div>
+      <div>
+        <div class="footer__title">Разделы</div>
+        <a class="footer__link" href="{% url 'catalog' %}">Каталог</a>
+        <a class="footer__link" href="{% url 'index' %}">Акции</a>
+        <a class="footer__link" href="{% url 'catalog' %}">Проекты</a>
+      </div>
+      <div>
+        <div class="footer__title">Информация</div>
+        <a class="footer__link" href="{% url 'about' %}">О нас</a>
+        <a class="footer__link" href="{% url 'index' %}">Преимущества</a>
+      </div>
+      <div class="footer__right">
+        <a class="btn btn--sm footer__login" href="{% url 'admin:login' %}">Войти</a>
+        <div class="muted footer__copy">Все права защищены© 2025.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модалки (один раз в base.html) -->
+  <div class="modal" data-modal="callback" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__card">
+      <div class="modal__head">
+        <div class="modal__title">Перезвоните мне</div>
+        <button class="iconbtn" type="button" aria-label="Закрыть" data-modal-close>×</button>
+      </div>
+
+      <form class="form" id="leadForm" action="{% url 'create_lead' %}" method="post">
+        {% csrf_token %}
+        <label class="field">
+          <span>Телефон</span>
+          <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+        </label>
+        <label class="field">
+          <span>Что понравилось</span>
+          <input name="liked" type="text" placeholder="например: Лофт, угловая кухня" required>
+        </label>
+        <label class="field">
+          <span>Комментарий (необязательно)</span>
+          <textarea name="comment" rows="4" placeholder="Любые пожелания..."></textarea>
+        </label>
+        <button class="btn btn--wide" type="submit">Отправить</button>
+        <div class="form__ok muted" data-form-ok hidden>Заявка отправлена</div>
+        <div class="form__err muted" data-form-err hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" data-modal="calc" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__card">
+      <div class="modal__head">
+        <div class="modal__title">Рассчитать проект</div>
+        <button class="iconbtn" type="button" aria-label="Закрыть" data-modal-close>×</button>
+      </div>
+      <div class="muted">Учебная заглушка. Можно привязать к форме/БД позже.</div>
+      <div style="height:12px"></div>
+      <button class="btn btn--wide" type="button" data-modal-open="callback">Оставить контакты</button>
+    </div>
+  </div>
+
+  <div class="modal" data-modal="visit" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__card">
+      <div class="modal__head">
+        <div class="modal__title">Запись в салон</div>
+        <button class="iconbtn" type="button" aria-label="Закрыть" data-modal-close>×</button>
+      </div>
+      <div class="muted">Учебная заглушка: можно сделать страницу или форму.</div>
+      <div style="height:12px"></div>
+      <button class="btn btn--wide" type="button" data-modal-open="callback">Перезвоните мне</button>
+    </div>
+  </div>
+
+  <!-- Модалка "Подробнее о кухне" -->
+    <div class="modal modal--kitchen" data-modal="kitchen" aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close></div>
+
+      <div class="modal__card modal__card--full">
+        <div class="modal__head">
+          <div class="modal__title" data-k-title>Кухня</div>
+          <button class="iconbtn" type="button" aria-label="Закрыть" data-modal-close>×</button>
+        </div>
+
+        <div class="kmodal">
+          <div class="kmodal__media" style="position:relative;">
+            <img class="kmodal__img" data-k-img alt="">
+
+            <button class="iconbtn" type="button" data-k-prev
+                    style="position:absolute;left:10px;top:50%;transform:translateY(-50%);">
+              ‹
+            </button>
+
+            <button class="iconbtn" type="button" data-k-next
+                    style="position:absolute;right:10px;top:50%;transform:translateY(-50%);">
+              ›
+            </button>
+
+            <div class="muted" data-k-img-count
+                 style="position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;padding:4px 8px;border-radius:10px;font-size:12px;">
+            </div>
+          </div>
+
+
+          <div class="kmodal__info">
+            <div class="kmodal__price" data-k-price></div>
+            <div class="kmodal__chips" data-k-chips></div>
+            <div class="kmodal__desc muted" data-k-desc></div>
+
+            <div class="kmodal__actions">
+              <button class="btn btn--sm footer__login" type="button" data-k-apply>Оставить заявку</button>
+              <button class="btn btn--ghost" type="button" data-modal-close>Закрыть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+</body>
+</html>

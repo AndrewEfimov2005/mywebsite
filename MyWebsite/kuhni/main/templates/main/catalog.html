@@ -1,0 +1,56 @@
+{% extends "main/base.html" %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <h2>Каталог</h2>
+    </div>
+
+    <div class="grid">
+      {% for k in kitchens %}
+        {% with first_img=k.images.all.0 %}
+        <article class="pcard"
+                 data-kitchen-card
+                 data-kitchen-cat="{% if k.categories.all %}{{ k.categories.all.0.name|escape }}{% endif %}">
+
+          {% if first_img %}
+            <div class="pcard__img" style="background:url('{{ first_img.image.url }}') center/cover no-repeat;"></div>
+          {% else %}
+            <div class="pcard__img ph"></div>
+          {% endif %}
+
+          <div class="pcard__body">
+            <div class="pcard__title">{{ k.title }}</div>
+            <div class="muted" style="font-weight:900;">{{ k.price }}</div>
+
+            <div class="muted" style="font-size:12px;">
+              Категория:
+              {% for c in k.categories.all %}
+                {{ c.name }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="muted" style="margin-top:6px;">
+              {{ k.description|default_if_none:""|truncatechars:120 }}
+            </div>
+
+            <button class="btn btn--wide"
+                    type="button"
+                    data-modal-open="kitchen"
+                    data-k-title="{{ k.title|escape }}"
+                    data-k-price="{{ k.price|escape }}"
+                    data-k-desc="{{ k.description|default_if_none:''|escape }}"
+                    data-k-cats="{% for c in k.categories.all %}{{ c.name|escape }}{% if not forloop.last %}, {% endif %}{% endfor %}"
+                    data-k-images="{% for im in k.images.all %}{{ im.image.url }}{% if not forloop.last %},{% endif %}{% endfor %}">
+              Подробнее
+            </button>
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
